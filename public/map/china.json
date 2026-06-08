@@ -1,0 +1,55 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"name": "北京", "center": [116.4074, 39.9042]},
+      "geometry": {"type": "Polygon", "coordinates": [[[116.0, 39.5], [117.0, 39.5], [117.0, 40.5], [116.0, 40.5], [116.0, 39.5]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"name": "上海", "center": [121.4737, 31.2304]},
+      "geometry": {"type": "Polygon", "coordinates": [[[121.0, 31.0], [122.0, 31.0], [122.0, 32.0], [121.0, 32.0], [121.0, 31.0]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"name": "广东", "center": [113.2644, 23.1291]},
+      "geometry": {"type": "Polygon", "coordinates": [[[112.0, 21.0], [115.0, 21.0], [115.0, 24.0], [112.0, 24.0], [112.0, 21.0]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"name": "江苏", "center": [118.7674, 32.0415]},
+      "geometry": {"type": "Polygon", "coordinates": [[[118.0, 31.0], [121.0, 31.0], [121.0, 35.0], [118.0, 35.0], [118.0, 31.0]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"name": "浙江", "center": [120.1551, 30.2741]},
+      "geometry": {"type": "Polygon", "coordinates": [[[119.0, 30.0], [121.0, 30.0], [121.0, 31.0], [119.0, 31.0], [119.0, 30.0]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"name": "四川", "center": [104.0668, 30.5728]},
+      "geometry": {"type": "Polygon", "coordinates": [[[102.0, 29.0], [105.0, 29.0], [105.0, 32.0], [102.0, 32.0], [102.0, 29.0]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"name": "湖北", "center": [114.3055, 30.5931]},
+      "geometry": {"type": "Polygon", "coordinates": [[[113.0, 30.0], [115.0, 30.0], [115.0, 32.0], [113.0, 32.0], [113.0, 30.0]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"name": "陕西", "center": [108.9402, 34.3416]},
+      "geometry": {"type": "Polygon", "coordinates": [[[107.0, 33.0], [110.0, 33.0], [110.0, 35.0], [107.0, 35.0], [107.0, 33.0]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"name": "河南", "center": [113.6253, 34.7466]},
+      "geometry": {"type": "Polygon", "coordinates": [[[112.0, 33.0], [115.0, 33.0], [115.0, 35.0], [112.0, 35.0], [112.0, 33.0]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"name": "山东", "center": [117.1205, 36.6512]},
+      "geometry": {"type": "Polygon", "coordinates": [[[115.0, 35.0], [122.0, 35.0], [122.0, 38.0], [115.0, 38.0], [115.0, 35.0]]]}
+    }
+  ]
+}
