@@ -1,4 +1,3 @@
-// app/profile/page.tsx
 "use client";
 
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
@@ -8,65 +7,25 @@ import {
   CheckCircle2, Sparkles, BarChart3, Target, Clock, Flame,
   User, Mail, Lock, Edit2, Save, X, Camera, LogOut,
   Settings, Bell, Moon, Sun, Globe, Heart, Bookmark, MessageCircle,
-  Share2, Upload, Trash2, Check, AlertCircle, Plus, Minus, RefreshCw, Brain,
-  Zap, Rocket, Cpu, Network, GitBranch, Eye, Activity
+  Share2, Upload, Trash2, Check, AlertCircle
 } from "lucide-react";
 
 const INTEREST_COLORS: Record<string, string> = {
   "摄影": "#8b5cf6", "美食": "#f59e0b", "旅行": "#10b981", "科技": "#3b82f6", 
   "时尚": "#ec4899", "音乐": "#6366f1", "数码": "#06b6d4", "美妆": "#ec4899",
-  "穿搭": "#f43f5e", "家居": "#a855f7", "健身": "#22c55e", "阅读": "#eab308",
-  "宠物": "#f97316", "游戏": "#d946ef", "汽车": "#0284c7", "母婴": "#fb923c"
+  "穿搭": "#f43f5e", "家居": "#a855f7", "健身": "#22c55e", "阅读": "#eab308"
 };
 
 const INTEREST_ICONS: Record<string, string> = {
   "摄影": "📸", "美食": "🍳", "旅行": "✈️", "科技": "💻", 
   "时尚": "👗", "音乐": "🎵", "数码": "📱", "美妆": "💄",
-  "穿搭": "👚", "家居": "🏠", "健身": "💪", "阅读": "📚",
-  "宠物": "🐱", "游戏": "🎮", "汽车": "🚗", "母婴": "👶"
+  "穿搭": "👚", "家居": "🏠", "健身": "💪", "阅读": "📚"
 };
 
-// 完整的兴趣列表（16个）
 const ALL_INTERESTS = [
   "摄影", "美食", "旅行", "科技", "时尚", "音乐", 
-  "数码", "美妆", "穿搭", "家居", "健身", "阅读",
-  "宠物", "游戏", "汽车", "母婴"
+  "数码", "美妆", "穿搭", "家居", "健身", "阅读"
 ];
-
-// 兴趣强度滑块组件
-function InterestSlider({ interest, value, onChange }: { 
-  interest: string; 
-  value: number; 
-  onChange: (interest: string, value: number) => void;
-}) {
-  return (
-    <div className="mb-3">
-      <div className="flex items-center justify-between mb-1.5">
-        <span className="text-sm font-medium flex items-center gap-2">
-          <span className="text-lg">{INTEREST_ICONS[interest] || "•"}</span> {interest}
-        </span>
-        <span className="text-sm font-bold" style={{ color: INTEREST_COLORS[interest] || "#c084fc" }}>
-          {Math.round(value * 100)}%
-        </span>
-      </div>
-      <div className="flex items-center gap-2">
-        <Minus className="w-3 h-3 text-muted-foreground cursor-pointer hover:text-purple-400" 
-          onClick={() => onChange(interest, Math.max(0, value - 0.05))} />
-        <div className="flex-1 h-2.5 bg-secondary/50 rounded-full overflow-hidden">
-          <div
-            className="h-full rounded-full transition-all duration-300"
-            style={{ 
-              width: `${value * 100}%`,
-              background: `linear-gradient(90deg, ${INTEREST_COLORS[interest] || "#8b5cf6"}, ${INTEREST_COLORS[interest] || "#c084fc"}88)` 
-            }}
-          />
-        </div>
-        <Plus className="w-3 h-3 text-muted-foreground cursor-pointer hover:text-purple-400" 
-          onClick={() => onChange(interest, Math.min(1, value + 0.05))} />
-      </div>
-    </div>
-  );
-}
 
 function RadarChart({ profile, size = 260 }: { profile: Record<string, number>; size?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -92,13 +51,7 @@ function RadarChart({ profile, size = 260 }: { profile: Record<string, number>; 
 
     ctx.clearRect(0, 0, size, size);
     
-    if (n === 0) {
-      ctx.font = "14px sans-serif";
-      ctx.fillStyle = "rgba(139, 92, 246, 0.5)";
-      ctx.textAlign = "center";
-      ctx.fillText("选择兴趣开始", cx, cy);
-      return;
-    }
+    if (n === 0) return;
 
     for (let level = 5; level >= 1; level--) {
       const r = (maxR * level) / 5;
@@ -161,13 +114,6 @@ function RadarChart({ profile, size = 260 }: { profile: Record<string, number>; 
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(`${INTEREST_ICONS[tag] || "•"} ${tag}`, lx, ly);
-      
-      const valR = maxR - 15;
-      const vx = cx + valR * Math.cos(angle);
-      const vy = cy + valR * Math.sin(angle);
-      ctx.font = "bold 9px monospace";
-      ctx.fillStyle = "white";
-      ctx.fillText(`${Math.round(value * 100)}%`, vx, vy);
     });
   }, [profile, size]);
 
@@ -179,7 +125,7 @@ function EvolutionTimeline({ history }: { history: Array<any> }) {
     return (
       <div className="text-center py-8 text-muted-foreground text-sm">
         <Clock className="w-8 h-8 mx-auto mb-2 opacity-30" />
-        <p>选择兴趣后开始记录演化轨迹</p>
+        <p>互动后将记录兴趣演化轨迹</p>
       </div>
     );
   }
@@ -309,12 +255,10 @@ function EditProfileModal({ isOpen, onClose, user, onUpdate }: any) {
                   className={`px-3 py-1.5 rounded-full text-sm transition-all ${
                     selectedInterests.includes(interest)
                       ? "bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg"
-                      : "bg-secondary/50 text-muted-foreground hover:bg-purple-500/20 hover:text-purple-400"
+                      : "bg-secondary/50 text-muted-foreground hover:bg-purple-500/20"
                   }`}
                 >
-                  <span className="mr-1">{INTEREST_ICONS[interest]}</span>
-                  {interest}
-                  {selectedInterests.includes(interest) && <Check className="w-3 h-3 ml-1 inline" />}
+                  {INTEREST_ICONS[interest]} {interest}
                 </button>
               ))}
             </div>
@@ -757,41 +701,6 @@ function LoginModal({ isOpen, onClose, onLogin }: any) {
   );
 }
 
-// ==================== 算法说明卡片组件 ====================
-function AlgorithmInfoCard() {
-  const algorithms = [
-    { name: "DIEN 兴趣演化", icon: Activity, color: "purple", desc: "深度兴趣演化网络，捕捉兴趣动态变迁", metric: "AUC +26%" },
-    { name: "LightGCN 协同过滤", icon: Network, color: "blue", desc: "图神经网络挖掘高阶用户-内容关联", metric: "召回率 +32%" },
-    { name: "MMoE 多目标优化", icon: Target, color: "amber", desc: "联合优化 CTR/CVR，缓解跷跷板效应", metric: "CVR +18%" },
-    { name: "SHAP 可解释推荐", icon: Shield, color: "emerald", desc: "透明化推荐决策，每条推荐都有理由", metric: "用户信任度 +45%" },
-    { name: "MAML 元学习冷启动", icon: Rocket, color: "rose", desc: "3~5次交互即可精准建模新用户", metric: "冷启动 AUC 0.72" },
-    { name: "多臂老虎机", icon: GitBranch, color: "indigo", desc: "探索与利用平衡，避免信息茧房", metric: "多样性 +40%" },
-  ];
-
-  return (
-    <div className="bg-gradient-to-br from-purple-500/5 to-pink-500/5 rounded-2xl p-6 border border-purple-500/20">
-      <h3 className="font-bold mb-4 flex items-center gap-2">
-        <Brain className="w-5 h-5 text-purple-400" /> 推荐算法架构
-      </h3>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-        {algorithms.map((algo, idx) => (
-          <div key={idx} className="bg-secondary/20 rounded-xl p-3 hover:bg-purple-500/10 transition-all">
-            <div className="flex items-center gap-2 mb-1">
-              <div className={`w-6 h-6 rounded-lg bg-${algo.color}-500/20 flex items-center justify-center`}>
-                <algo.icon className={`w-3.5 h-3.5 text-${algo.color}-400`} />
-              </div>
-              <span className="text-xs font-medium">{algo.name}</span>
-            </div>
-            <p className="text-[10px] text-muted-foreground line-clamp-2">{algo.desc}</p>
-            <div className="mt-1 text-[9px] text-emerald-400">{algo.metric}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ==================== 主页面组件 ====================
 export default function ProfilePage() {
   const user = useAppStore((state) => state.user);
   const isAuthenticated = useAppStore((state) => state.isAuthenticated);
@@ -806,10 +715,7 @@ export default function ProfilePage() {
   const refreshAuthState = useAppStore((state) => state.refreshAuthState);
   const recordInteraction = useAppStore((state) => state.recordInteraction);
   
-  // 本地兴趣权重状态（可调整）
-  const [localProfile, setLocalProfile] = useState<Record<string, number>>({});
-  const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
-  const [tab, setTab] = useState<"profile" | "evolution" | "achievements" | "algorithm">("profile");
+  const [tab, setTab] = useState<"profile" | "evolution" | "achievements">("profile");
   const [checkedIn, setCheckedIn] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
@@ -817,43 +723,30 @@ export default function ProfilePage() {
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showAvatarModal, setShowAvatarModal] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
-  const [showInterestAdjuster, setShowInterestAdjuster] = useState(false);
   const [interestHistory, setInterestHistory] = useState<any[]>([]);
   const [isAuthChecking, setIsAuthChecking] = useState(true);
   const [avatarError, setAvatarError] = useState(false);
-  const [isUpdating, setIsUpdating] = useState(false);
-  const [recommendationRefreshKey, setRecommendationRefreshKey] = useState(0);
-
-  // 从用户数据加载兴趣
-  useEffect(() => {
-    if (user?.profile) {
-      setLocalProfile(user.profile);
-    }
-    if (user?.interests) {
-      setSelectedInterests(user.interests);
-    }
-    if (user?.interestHistory) {
-      setInterestHistory(user.interestHistory);
-    }
-  }, [user]);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // 优化后的认证检查
+  // 优化后的认证检查：只依赖 store 的自动恢复，不直接操作 localStorage
   useEffect(() => {
     if (!mounted) return;
     
     const initAuth = async () => {
       setIsAuthChecking(true);
       try {
+        // 检查是否有 token 存在
         const token = localStorage.getItem('intu-token');
         
         if (token) {
+          // 如果有 token 但用户信息为空，尝试刷新用户数据
           if (!user) {
             await fetchUserData();
           }
+          // 如果 refreshAuthState 可用，也可以调用它来确保状态同步
           if (refreshAuthState) {
             await refreshAuthState();
           }
@@ -868,6 +761,12 @@ export default function ProfilePage() {
     initAuth();
   }, [mounted, user, fetchUserData, refreshAuthState]);
 
+  useEffect(() => {
+    if (user?.interestHistory) {
+      setInterestHistory(user.interestHistory);
+    }
+  }, [user]);
+
   const handleCheckIn = useCallback(async () => {
     try {
       await checkIn();
@@ -879,7 +778,6 @@ export default function ProfilePage() {
 
   const handleUpdateProfile = async (data: any) => {
     await updateProfile(data);
-    await fetchUserData();
   };
 
   const handleUploadAvatar = async (file: File) => {
@@ -893,100 +791,6 @@ export default function ProfilePage() {
 
   const handleLogout = () => {
     logout();
-  };
-
-  // 触发后端算法重新计算推荐
-  const triggerRecommendationRefresh = useCallback(async () => {
-    try {
-      const response = await fetch('http://localhost:8000/api/interest/predict', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('intu-token')}`
-        },
-        body: JSON.stringify({
-          user_id: user?.id,
-          behavior_seq: interestHistory.slice(-20).map(h => ({
-            tag: h.tag,
-            action: h.action,
-            delta: h.delta,
-            timestamp: h.timestamp
-          }))
-        })
-      });
-      
-      if (response.ok) {
-        const data = await response.json();
-        if (data.interest_weights) {
-          setLocalProfile(prev => ({ ...prev, ...data.interest_weights }));
-        }
-        setRecommendationRefreshKey(prev => prev + 1);
-      }
-    } catch (error) {
-      console.error('触发算法刷新失败:', error);
-    }
-  }, [user?.id, interestHistory]);
-
-  // 调整单个兴趣权重
-  const handleInterestWeightChange = async (interest: string, newValue: number) => {
-    const delta = newValue - (localProfile[interest] || 0);
-    setLocalProfile(prev => ({ ...prev, [interest]: newValue }));
-    
-    if (Math.abs(delta) > 0.01) {
-      setIsUpdating(true);
-      await recordInteraction(interest, "adjust", delta);
-      await triggerRecommendationRefresh();
-      setTimeout(() => setIsUpdating(false), 500);
-    }
-  };
-
-  // 添加新兴趣
-  const handleAddInterest = async (interest: string) => {
-    if (selectedInterests.includes(interest)) {
-      return;
-    }
-    if (selectedInterests.length >= 10) {
-      alert("最多选择10个兴趣标签");
-      return;
-    }
-    
-    setSelectedInterests(prev => [...prev, interest]);
-    setLocalProfile(prev => ({ ...prev, [interest]: 0.3 }));
-    await recordInteraction(interest, "add", 0.05);
-    await triggerRecommendationRefresh();
-    setIsUpdating(true);
-    setTimeout(() => setIsUpdating(false), 500);
-  };
-
-  // 移除兴趣
-  const handleRemoveInterest = async (interest: string) => {
-    if (!selectedInterests.includes(interest)) {
-      return;
-    }
-    setSelectedInterests(prev => prev.filter(i => i !== interest));
-    const newProfile = { ...localProfile };
-    delete newProfile[interest];
-    setLocalProfile(newProfile);
-    await recordInteraction(interest, "remove", -0.1);
-    await triggerRecommendationRefresh();
-    setIsUpdating(true);
-    setTimeout(() => setIsUpdating(false), 500);
-  };
-
-  // 重置所有兴趣权重
-  const handleResetWeights = async () => {
-    const resetProfile: Record<string, number> = {};
-    selectedInterests.forEach(interest => {
-      resetProfile[interest] = 0.3;
-    });
-    setLocalProfile(resetProfile);
-    
-    for (const interest of selectedInterests) {
-      await recordInteraction(interest, "reset", -0.05);
-    }
-    await triggerRecommendationRefresh();
-    setIsUpdating(true);
-    setTimeout(() => setIsUpdating(false), 500);
   };
 
   const getAvatarColor = (username: string) => {
@@ -1003,35 +807,27 @@ export default function ProfilePage() {
   };
 
   const interestEntries = useMemo(() => {
-    return (Object.entries(localProfile) as [string, number][]).sort((a, b) => b[1] - a[1]);
-  }, [localProfile]);
-
-  const diversityScore = useMemo(() => {
-    const weights = Object.values(localProfile);
-    if (weights.length === 0) return 0.5;
-    const total = weights.reduce((a, b) => a + b, 0);
-    const probs = weights.map(w => w / total);
-    const entropy = -probs.reduce((sum, p) => sum + (p > 0 ? p * Math.log(p) : 0), 0);
-    const maxEntropy = Math.log(weights.length);
-    return maxEntropy > 0 ? entropy / maxEntropy : 0.5;
-  }, [localProfile]);
+    const profile = user?.profile || {};
+    return (Object.entries(profile) as [string, number][]).sort((a, b) => b[1] - a[1]);
+  }, [user?.profile]);
 
   const diversityLevel = useMemo(() => {
-    if (diversityScore > 0.7) return { label: "探索者", color: "text-emerald-400", desc: "兴趣广泛，探索精神强" };
-    if (diversityScore > 0.4) return { label: "均衡者", color: "text-amber-400", desc: "兴趣适中，有偏好但不局限" };
+    const score = user?.diversityScore || 0.5;
+    if (score > 0.7) return { label: "探索者", color: "text-emerald-400", desc: "兴趣广泛，探索精神强" };
+    if (score > 0.4) return { label: "均衡者", color: "text-amber-400", desc: "兴趣适中，有偏好但不局限" };
     return { label: "深耕者", color: "text-red-400", desc: "兴趣集中，深度投入" };
-  }, [diversityScore]);
+  }, [user?.diversityScore]);
 
   const achievements = useMemo(() => [
     { icon: "🌟", title: "初次探索", desc: "首次互动", unlocked: interestHistory.length > 0 },
     { icon: "🔥", title: "热情互动", desc: "互动5次", unlocked: interestHistory.length >= 5 },
-    { icon: "📸", title: "摄影爱好者", desc: "摄影兴趣>70%", unlocked: (localProfile["摄影"] || 0) > 0.7 },
-    { icon: "🍳", title: "美食鉴赏家", desc: "美食兴趣>70%", unlocked: (localProfile["美食"] || 0) > 0.7 },
-    { icon: "✈️", title: "旅行达人", desc: "旅行兴趣>70%", unlocked: (localProfile["旅行"] || 0) > 0.7 },
-    { icon: "🎯", title: "兴趣多元", desc: "多样性>70%", unlocked: diversityScore > 0.7 },
+    { icon: "📸", title: "摄影爱好者", desc: "摄影兴趣>70%", unlocked: (user?.profile?.["摄影"] || 0) > 0.7 },
+    { icon: "🍳", title: "美食鉴赏家", desc: "美食兴趣>70%", unlocked: (user?.profile?.["美食"] || 0) > 0.7 },
+    { icon: "✈️", title: "旅行达人", desc: "旅行兴趣>70%", unlocked: (user?.profile?.["旅行"] || 0) > 0.7 },
+    { icon: "🎯", title: "兴趣多元", desc: "多样性>70%", unlocked: (user?.diversityScore || 0) > 0.7 },
     { icon: "📅", title: "每日签到", desc: "完成签到", unlocked: user?.checkedToday || checkedIn },
     { icon: "💎", title: "深度用户", desc: "互动10次", unlocked: interestHistory.length >= 10 },
-  ], [interestHistory, localProfile, diversityScore, user?.checkedToday, checkedIn]);
+  ], [interestHistory, user, checkedIn]);
 
   const unlockedCount = achievements.filter(a => a.unlocked).length;
 
@@ -1073,20 +869,13 @@ export default function ProfilePage() {
     );
   }
 
-  // 已登录状态
+  // 已登录状态 - 正常渲染
   return (
     <div className="min-h-screen max-w-4xl mx-auto px-4 md:px-6 py-8">
-      {/* 更新中提示 */}
-      {isUpdating && (
-        <div className="fixed bottom-4 right-4 z-50 bg-gradient-to-r from-purple-500 to-pink-500 text-white px-4 py-2 rounded-full text-sm shadow-lg flex items-center gap-2 animate-pulse">
-          <RefreshCw className="w-4 h-4 animate-spin" />
-          DIEN 算法重新计算中...
-        </div>
-      )}
-
       {/* Profile Header */}
       <div className="bg-gradient-to-br from-purple-500/10 to-pink-500/10 rounded-3xl p-6 md:p-8 mb-6 border border-purple-500/20">
         <div className="flex flex-col sm:flex-row items-center gap-5">
+          {/* 美观的头像组件 */}
           <div className="relative group cursor-pointer" onClick={() => setShowAvatarModal(true)}>
             {user.avatar && !avatarError ? (
               <img 
@@ -1100,7 +889,7 @@ export default function ProfilePage() {
                 {user.username?.charAt(0).toUpperCase() || '✨'}
               </div>
             )}
-            <div className="absolute inset-0 rounded-full bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <div className="absolute inset-0 rounded-full bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-full">
               <Camera className="w-6 h-6 text-white" />
             </div>
             <div className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center text-white text-xs font-bold shadow-md">
@@ -1128,17 +917,6 @@ export default function ProfilePage() {
             </div>
           </div>
           <div className="flex gap-2">
-            <button
-              onClick={() => setShowInterestAdjuster(!showInterestAdjuster)}
-              className={`px-4 py-2 rounded-full font-semibold text-sm flex items-center gap-2 transition-all ${
-                showInterestAdjuster
-                  ? "bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg"
-                  : "bg-secondary/50 text-purple-400 hover:bg-purple-500/20"
-              }`}
-            >
-              <Brain className="w-4 h-4" />
-              调整兴趣
-            </button>
             <button
               onClick={handleCheckIn}
               disabled={user?.checkedToday || checkedIn}
@@ -1170,83 +948,12 @@ export default function ProfilePage() {
         </div>
       </div>
 
-      {/* 兴趣调整面板 */}
-      {showInterestAdjuster && (
-        <div className="bg-gradient-to-br from-purple-500/5 to-pink-500/5 rounded-2xl p-6 mb-6 border border-purple-500/20 animate-fade-up">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-bold text-lg flex items-center gap-2">
-              <Brain className="w-5 h-5 text-purple-400" />
-              兴趣权重调整
-            </h3>
-            <div className="flex gap-2">
-              <button
-                onClick={handleResetWeights}
-                className="px-3 py-1.5 rounded-lg bg-secondary/50 text-muted-foreground hover:bg-purple-500/20 text-sm flex items-center gap-1"
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-                重置
-              </button>
-              <button
-                onClick={() => setShowInterestAdjuster(false)}
-                className="px-3 py-1.5 rounded-lg bg-purple-500/20 text-purple-400 text-sm"
-              >
-                完成
-              </button>
-            </div>
-          </div>
-          
-          {/* 已选兴趣滑块 */}
-          <div className="mb-6">
-            <h4 className="text-sm font-medium mb-3">当前兴趣强度</h4>
-            {interestEntries.map(([interest, weight]) => (
-              <InterestSlider
-                key={interest}
-                interest={interest}
-                value={weight}
-                onChange={handleInterestWeightChange}
-              />
-            ))}
-          </div>
-          
-          {/* 添加新兴趣 */}
-          <div>
-            <h4 className="text-sm font-medium mb-3">添加新兴趣</h4>
-            <div className="flex flex-wrap gap-2">
-              {ALL_INTERESTS.map(interest => {
-                const isSelected = selectedInterests.includes(interest);
-                return (
-                  <button
-                    key={interest}
-                    onClick={() => isSelected ? handleRemoveInterest(interest) : handleAddInterest(interest)}
-                    className={`px-3 py-1.5 rounded-full text-sm transition-all ${
-                      isSelected
-                        ? "bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg"
-                        : "bg-secondary/50 text-muted-foreground hover:bg-purple-500/20 hover:text-purple-400"
-                    }`}
-                  >
-                    <span className="mr-1">{INTEREST_ICONS[interest]}</span>
-                    {interest}
-                    {isSelected && <Check className="w-3 h-3 ml-1 inline" />}
-                  </button>
-                );
-              })}
-            </div>
-            <p className="text-xs text-muted-foreground mt-2">
-              {selectedInterests.length >= 10 
-                ? "⚠️ 已达到最大兴趣数量（10个）" 
-                : "💡 点击未选择的兴趣即可添加，点击已选择的兴趣可移除"}
-            </p>
-          </div>
-        </div>
-      )}
-
       {/* Tabs */}
       <div className="flex gap-1 mb-6 bg-secondary/30 p-1 rounded-full">
         {([
           { key: "profile", label: "兴趣图谱", icon: Target },
           { key: "evolution", label: "演化轨迹", icon: TrendingUp },
           { key: "achievements", label: "成就系统", icon: Award },
-          { key: "algorithm", label: "推荐算法", icon: Cpu },
         ] as const).map((t) => (
           <button
             key={t.key}
@@ -1266,16 +973,10 @@ export default function ProfilePage() {
           <div className="bg-gradient-to-br from-purple-500/5 to-pink-500/5 rounded-2xl p-6 border border-purple-500/20">
             <h3 className="font-bold mb-4 flex items-center gap-2">
               <Target className="w-5 h-5 text-purple-400" /> 兴趣基因图谱
-              <span className="text-xs text-muted-foreground ml-2">（基于 DIEN 实时演化）</span>
             </h3>
             <div className="flex justify-center">
-              <RadarChart profile={localProfile} size={300} />
+              <RadarChart profile={user.profile || {}} size={300} />
             </div>
-            {interestEntries.length === 0 && (
-              <p className="text-center text-muted-foreground text-sm mt-4">
-                点击上方"调整兴趣"按钮，选择你的兴趣标签开始
-              </p>
-            )}
           </div>
 
           <div className="bg-gradient-to-br from-purple-500/5 to-pink-500/5 rounded-2xl p-6 border border-purple-500/20">
@@ -1301,9 +1002,6 @@ export default function ProfilePage() {
                   </div>
                 </div>
               ))}
-              {interestEntries.length === 0 && (
-                <p className="text-center text-muted-foreground py-8">暂无兴趣数据，请先选择兴趣标签</p>
-              )}
             </div>
           </div>
 
@@ -1318,15 +1016,15 @@ export default function ProfilePage() {
                     <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" strokeWidth="6" className="text-secondary/30" />
                     <circle
                       cx="50" cy="50" r="42" fill="none"
-                      stroke={diversityScore > 0.7 ? "#22c55e" : diversityScore > 0.4 ? "#f59e0b" : "#ef4444"}
+                      stroke={user.diversityScore > 0.7 ? "#22c55e" : user.diversityScore > 0.4 ? "#f59e0b" : "#ef4444"}
                       strokeWidth="6" strokeLinecap="round"
-                      strokeDasharray={`${diversityScore * 264} 264`}
+                      strokeDasharray={`${(user.diversityScore || 0.5) * 264} 264`}
                     />
                   </svg>
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div>
                       <div className={`text-2xl font-extrabold ${diversityLevel.color}`}>
-                        {(diversityScore * 100).toFixed(0)}%
+                        {((user.diversityScore || 0.5) * 100).toFixed(0)}%
                       </div>
                       <div className="text-[10px] text-muted-foreground">多样性</div>
                     </div>
@@ -1341,7 +1039,7 @@ export default function ProfilePage() {
                 <div className="space-y-2 text-xs">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-emerald-400" />
-                    <span className="text-muted-foreground">Shannon熵: <b className="text-foreground">{diversityScore.toFixed(3)}</b> / 1.79</span>
+                    <span className="text-muted-foreground">Shannon熵: <b className="text-foreground">{((user.diversityScore || 0.5) * 1.79).toFixed(2)}</b> / 1.79</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-purple-400" />
@@ -1374,7 +1072,7 @@ export default function ProfilePage() {
             </h3>
             <div className="space-y-3">
               {interestEntries.map(([tag, current]) => {
-                const initial = 0.3;
+                const initial = { "摄影": 0.85, "美食": 0.6, "旅行": 0.75, "科技": 0.5, "时尚": 0.3, "音乐": 0.4, "数码": 0.5, "美妆": 0.3, "穿搭": 0.4, "家居": 0.3, "健身": 0.3, "阅读": 0.3 }[tag] || 0.4;
                 const diff = current - initial;
                 return (
                   <div key={tag} className="flex items-center gap-3">
@@ -1420,54 +1118,32 @@ export default function ProfilePage() {
               ))}
             </div>
           </div>
-        </div>
-      )}
 
-      {/* Tab: Algorithm */}
-      {tab === "algorithm" && (
-        <div className="space-y-6 animate-fade-up">
-          <AlgorithmInfoCard />
-          
           <div className="bg-gradient-to-br from-purple-500/5 to-pink-500/5 rounded-2xl p-6 border border-purple-500/20">
-            <h3 className="font-bold mb-4 flex-items-center gap-2">
-              <Zap className="w-5 h-5 text-amber-400" /> 实时推荐流程
+            <h3 className="font-bold mb-4 flex items-center gap-2">
+              <Shield className="w-5 h-5 text-purple-400" /> 推荐算法透明度
             </h3>
-            <div className="space-y-4">
-              <div className="flex items-center gap-3 text-sm">
-                <div className="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center">1</div>
-                <div className="flex-1">
-                  <span className="font-medium">用户行为采集</span>
-                  <p className="text-xs text-muted-foreground">点赞、收藏、浏览、购买等行为实时上报</p>
+            <p className="text-sm text-muted-foreground mb-4">
+              IntU 致力于推荐算法的可解释性。你的每一次推荐都基于以下四维因子加权计算：
+            </p>
+            <div className="space-y-3">
+              {[
+                { name: "兴趣匹配度", weight: 50, color: "#a78bfa", formula: "cosine_sim(user_vector, content_vector)" },
+                { name: "互动热度", weight: 25, color: "#fbbf24", formula: "normalize(likes×1.0 + saves×1.5 + comments×2.0)" },
+                { name: "时间新鲜度", weight: 15, color: "#34d399", formula: "exp(-λ × hours_since_publish)" },
+                { name: "协同过滤", weight: 10, color: "#60a5fa", formula: "Σ(sim(user_i, user_j) × rating_j) / |N|" },
+              ].map((factor) => (
+                <div key={factor.name} className="bg-secondary/20 rounded-xl p-3">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-sm font-medium" style={{ color: factor.color }}>{factor.name}</span>
+                    <span className="text-sm font-bold" style={{ color: factor.color }}>{factor.weight}%</span>
+                  </div>
+                  <div className="h-1.5 bg-secondary/50 rounded-full overflow-hidden mb-1.5">
+                    <div className="h-full rounded-full" style={{ width: `${factor.weight}%`, background: factor.color }} />
+                  </div>
+                  <code className="text-[10px] text-muted-foreground font-mono">{factor.formula}</code>
                 </div>
-              </div>
-              <div className="flex items-center gap-3 text-sm">
-                <div className="w-8 h-8 rounded-full bg-pink-500/20 flex items-center justify-center">2</div>
-                <div className="flex-1">
-                  <span className="font-medium">DIEN 兴趣演化</span>
-                  <p className="text-xs text-muted-foreground">GRU + AUGRU 捕捉兴趣动态变化</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 text-sm">
-                <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center">3</div>
-                <div className="flex-1">
-                  <span className="font-medium">LightGCN 协同过滤</span>
-                  <p className="text-xs text-muted-foreground">图神经网络挖掘相似用户兴趣</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 text-sm">
-                <div className="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center">4</div>
-                <div className="flex-1">
-                  <span className="font-medium">MMoE 多目标排序</span>
-                  <p className="text-xs text-muted-foreground">CTR/CVR/多样性联合优化</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 text-sm">
-                <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center">5</div>
-                <div className="flex-1">
-                  <span className="font-medium">SHAP 可解释推荐</span>
-                  <p className="text-xs text-muted-foreground">生成推荐理由，决策透明化</p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>

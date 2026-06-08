@@ -3,6 +3,7 @@ set -Eeuo pipefail
 
 
 PORT=5000
+API_PORT=8000
 COZE_WORKSPACE_PATH="${COZE_WORKSPACE_PATH:-$(pwd)}"
 DEPLOY_RUN_PORT=5000
 
@@ -29,6 +30,18 @@ kill_port_if_listening() {
 
 echo "Clearing port ${PORT} before start."
 kill_port_if_listening
+DEPLOY_RUN_PORT=${API_PORT}
+echo "Clearing API port ${API_PORT} before start."
+kill_port_if_listening
+
+echo "Starting API service on port ${API_PORT}..."
+(
+  cd "${COZE_WORKSPACE_PATH}/src/services"
+  PYTHONUTF8=1 python main.py
+) &
+API_PID=$!
+trap 'kill "${API_PID}" 2>/dev/null || true' EXIT INT TERM
+
 echo "Starting HTTP service on port ${PORT} for dev..."
 
 PORT=$PORT pnpm tsx watch src/server.ts

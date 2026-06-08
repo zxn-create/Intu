@@ -38,6 +38,8 @@ pids
 *.pid
 *.seed
 *.pid.lock
+*.db
+src/services/uploads/
 
 # Diagnostic reports
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
@@ -47,12 +49,15 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 .parcel-cache/
 .eslintcache
 .stylelintcache
+.tools/
 .npm
 .yarn/cache
 .yarn/unplugged
 .yarn/build-state.yml
 .yarn/install-state.gz
 node-compile-cache/
+__pycache__/
+*.py[cod]
 
 # Editor directories and files
 .vscode/*

@@ -412,20 +412,14 @@ export const useAppStore = create<AppState>()(
         }
       },
 
-      // ✅ 修复 recordInteraction：增加 token 检查和错误处理
       recordInteraction: async (tag, action, delta) => {
         const { token } = get();
-        if (!token) {
-          console.warn('未登录，跳过记录交互');
-          return;
-        }
+        if (!token) return;
         try {
           await axiosInstance.post('/api/interaction', { tag, action, delta }, {
             headers: { Authorization: `Bearer ${token}` }
           });
-        } catch (error) {
-          console.error('记录交互失败:', error);
-        }
+        } catch (error) {}
       },
 
       checkIn: async () => {
@@ -497,7 +491,6 @@ export const useAppStore = create<AppState>()(
         } catch (error) {}
       },
 
-      // ✅ 修复 joinCircle：统一使用 circle_id 字段名
       joinCircle: async (circleId: string) => {
         const token = get().token;
         if (!token) return { success: false, error: '请先登录' };
@@ -526,7 +519,6 @@ export const useAppStore = create<AppState>()(
         }
       },
 
-      // ✅ 修复 leaveCircle：统一使用 circle_id 字段名
       leaveCircle: async (circleId: string) => {
         const token = get().token;
         if (!token) return { success: false, error: '请先登录' };

@@ -14,11 +14,18 @@ import random
 import json
 import subprocess
 import sqlite3
+import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 from hashlib import sha256
 from collections import defaultdict
 import jwt
+
+# Keep startup logs from crashing on Windows consoles that default to GBK.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8")
 
 # ==================== 应用初始化 ====================
 app = FastAPI(title="IntU种草平台 API", description="兴趣驱动的轻量内容社区与种草电商一体化平台", version="3.0.0")
@@ -1741,9 +1748,8 @@ if __name__ == "__main__":
     print(f"🤖 推荐算法: DIEN + 协同过滤 + 多臂老虎机 + 分层注意力")
     print(f"🎯 兴趣演化追踪: 已启用")
     print(f"🧠 新增算法模块: 跨域对比学习 + MAML冷启动 + Transformer + Faiss + SHAP")
-    print(f"📡 前端网页: http://localhost:3000")
     print(f"🌐 API 文档: http://localhost:8000/docs")
-    print(f"📡 服务地址: http://localhost:3000")
+    print(f"📡 服务地址: http://localhost:8000")
     print("=" * 70 + "\n")
     
     uvicorn.run(app, host="0.0.0.0", port=8000, log_level="info")
