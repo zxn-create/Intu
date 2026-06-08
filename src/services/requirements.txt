@@ -1,0 +1,17 @@
+# 算法依赖
+torch>=2.0.0
+torchvision>=0.15.0
+faiss-cpu>=1.7.4  # 或 faiss-gpu
+shap>=0.41.0
+transformers>=4.30.0  # CLIP模型
+scikit-learn>=1.2.0
+numpy>=1.23.0
+
+# 原有依赖保持不变
+fastapi>=0.100.0
+uvicorn>=0.23.0
+python-jose>=3.3.0
+passlib>=1.7.4
+python-multipart>=0.0.6
+sqlalchemy>=2.0.0
+redis>=4.5.0
